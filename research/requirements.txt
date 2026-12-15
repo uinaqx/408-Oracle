@@ -1,3 +1,0 @@
-# Statistical replication. The historical table and rubric are already in the package.
-numpy==2.3.5
-scipy==1.17.0
