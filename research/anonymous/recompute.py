@@ -1,4 +1,4 @@
-"""用随片匿名数据独立重算 12×8 组结果、覆盖率、概率误差与分块分布。只依赖 Python 3.9 以上标准库。"""
+"""用本目录的匿名数据独立重算 12×8 组结果、覆盖率、概率误差与分块分布。只依赖 Python 3.9 以上标准库。"""
 from pathlib import Path
 from collections import Counter, defaultdict
 from statistics import mean
@@ -138,7 +138,7 @@ def audit():
             if running>=p*n:return v/12
     sample={int(list(x.values())[0]):int(list(x.values())[2]) for x in rows('05-bootstrap.csv')}
     assert sum(sample.values())==20_000
-    for name,h in [('随片 20000 次重抽',sample),('枚举全部 12^6 个等可能起点组合',result)]:
+    for name,h in [('20000 次重抽',sample),('枚举全部 12^6 个等可能起点组合',result)]:
         ends=[quantile(h,p) for p in [.025,.975]]
         print(name,'中央区间',ends)
         assert ends==[-4/3,0]

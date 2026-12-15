@@ -2,17 +2,9 @@
 
 这套资料面向 2026 年底参加初试的考生。只有一套正式计入预测的模拟卷。资料版本为 1.0，编制日期为 2026 年 12 月 15 日。
 
-## 研究视频与数据
+## 下载打印版
 
-[![408 预测研究的两个基线比较](research-video/408-cover.png)](https://raw.githubusercontent.com/uinaqx/408-Oracle/main/research-video/408-captioned.mp4)
-
-**[下载 1080p 中文字幕成片](https://raw.githubusercontent.com/uinaqx/408-Oracle/main/research-video/408-captioned.mp4)**　·　[无旁白字幕母版](https://raw.githubusercontent.com/uinaqx/408-Oracle/main/research-video/408-master.mp4)　·　[全部下载](https://github.com/uinaqx/408-Oracle/releases/tag/research-v1.0)
-
-11 分 04 秒，静音。影片从 846 道题的提取、双轮标注出发，推导匹配公式，比较八种方法，再用 20,000 次分块重抽评估波动。混合模型的历史细主题覆盖率为 48.94%，比照用上年高 9.75 个百分点，比全史频率低 1.42 个百分点。2027 年实际结果仍待验证。
-
-- [六页方法附录](research-video/evidence/408-methods.pdf) · [匿名数据与复核说明](research-video/evidence/研究复核说明.md) · [视频制作记录](film/README.md)
-- [逐句配音稿](research-video/voice/408-voice-job.txt) · [中文字幕](research-video/voice/408-zh.srt) · [JSON 时间轴](research-video/voice/408-timeline.json)
-- [20 页研究论文](output/pdf/04-study.pdf) · [研究工作簿](outputs/408-2027/06-dataset.xlsx)
+[试卷（12 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/01-paper.pdf)　·　[答题纸（6 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/02-response.pdf)　·　[七道变式训练（14 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/05-practice.pdf)
 
 ## 先做题，再看研究
 
@@ -50,14 +42,14 @@ python3 research/run.py --verify
 python3 research/src/independent.py research/data/items.csv research/data/topics.tsv
 ```
 
-原汇编已保存在仓库，交付压缩包中不重复附带它。验证源文件时，将指定版本的 `all-cs408-questions.pdf` 放在根目录，安装 Poppler 的 `pdftotext` 和 PyMuPDF 之后运行以下命令。原始题文仅供提取核验，不输入主题回测。
+原汇编已保存在仓库，[研究资料压缩包](output/408-2027-research.zip)中不重复附带它。验证源文件时，将指定版本的 `all-cs408-questions.pdf` 放在根目录，安装 Poppler 的 `pdftotext` 和 PyMuPDF 之后运行以下命令。原始题文仅供提取核验，不输入主题回测。
 
 ```bash
 python3 -m pip install -r requirements-publish.txt
 python3 research/run.py --verify --pdf all-cs408-questions.pdf
 ```
 
-其余复现、考后打分格式与数据字段见 [研究资料说明](research/README.md)。版本核对使用 [研究方案](research/protocol.md)、[预测清单](research/results/registered.csv) 和 [本地内容摘要](research/results/registered.sha256)。哈希只能检测内容变化，不证明外部存证时间。
+[匿名数据与独立复算说明](research/anonymous/README.md)列出了八种方法的比较结果和重算步骤。其余复现、考后打分格式与数据字段见 [研究资料说明](research/README.md)。版本核对使用 [研究方案](research/protocol.md)、[预测清单](research/results/registered.csv) 和 [本地内容摘要](research/results/registered.sha256)。哈希只能检测内容变化，不证明外部存证时间。
 
 ## 重新生成文档、运行验题
 
@@ -77,4 +69,4 @@ pwd -P
 "$CODEX_PRIMARY_RUNTIME_NODE" materials/workbook/build.mjs
 ```
 
-可用 [验证记录](verification.md) 核对范围。源码和数据在压缩包中保留同一目录结构，正式研究数据以 CSV 与 TSV 为准。
+可用 [验证记录](verification.md) 核对范围。源码和数据在研究资料压缩包中保留同一目录结构，正式研究数据以 CSV 与 TSV 为准。

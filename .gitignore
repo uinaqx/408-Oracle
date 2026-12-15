@@ -5,7 +5,8 @@ __pycache__/
 /tmp/
 .DS_Store
 
-# Superseded local cut and its editing sources
+# Local production files
 /video/
-/film/src/
-/film/handoff/
+/film/
+/outfilm/
+/research-video/
