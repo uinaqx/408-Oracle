@@ -1,0 +1,5 @@
+-r research/requirements.txt
+# Page extraction and HTML to PDF builds. Poppler, Chromium and CJK fonts are separate.
+PyMuPDF==1.26.6
+playwright==1.62.0
+Pillow==13.0.0

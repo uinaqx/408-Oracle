@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: blob:; img-src 'self' file: data:">
+<title>408 预测研究 · 配音时间轴</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.58 'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:#102b38;background:#f7f6ef;--teal:#006a5c;--line:#cedad5;--mute:#4d666c;--ink:#102b38}
+body{margin:0}
+header,.layout,.footer{max-width:1600px;margin:auto;padding:0 clamp(16px,3.6vw,56px)}
+h1,h2,p{margin:0}
+header{height:82px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand,.links,.transport,.info,.bar,.cuehead,.sound,.actions{display:flex;align-items:center;gap:12px}
+.brand b{letter-spacing:-1px;font-weight:900;font-size:26px}
+.brand h1{font-size:18px;font-weight:650;border-left:1px solid #a2b9b2;padding-left:16px;margin-left:5px}
+.brand svg{width:25px;color:var(--teal)}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+.links{font-size:14px;gap:22px}
+.layout{display:grid;grid-template-columns:minmax(0, 1.76fr) minmax(310px,1fr);gap:clamp(17px,2.3vw,38px)}
+.monitor{position:relative;background:#102b38;overflow:hidden;aspect-ratio:16 / 9;container-type:inline-size;cursor:pointer;border-radius:8px 8px 0 0}
+video{width:100%;height:100%;display:block}
+#sub{position:absolute;left:50%;bottom:7.59%;white-space:nowrap;transform:translateX(-50%);line-height:5.21cqw;font-size:2.49cqw;color:#fff;background:#0b1927;padding:0 2.1cqw;border-left:.37cqw solid #59e3bd;pointer-events:none;font-weight:bold}
+#message{position:absolute;inset:20%;display:grid;place-content:center;color:white;text-align:center;background:var(--ink)}
+#message:empty,#sub:empty{display:none}
+button,label.file,select,input[type=search]{font:inherit;font-size:14px;font-weight:530;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;background:transparent}
+button:hover,label.file:hover,select:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,label.file:focus-within{outline:3px solid #e9833f;outline-offset:2px}
+button.main{background:var(--teal);color:white;border-color:var(--teal);font-weight:600;min-width:78px}
+.transport{gap:8px;flex-wrap:wrap;padding:12px 0 14px}
+.transport span,.bar span,.info,.cuehead,.num,.sound{font-variant-numeric:tabular-nums}
+.bar{background:#102b38;color:#fff;padding:8px 16px 12px;border-radius:0 0 8px 8px;font-size:14px}
+.bar input{cursor:pointer;width:100%;min-width:50px;accent-color:#59e3bd}
+.bar output{min-width:55px;text-align:center;font-variant-numeric:tabular-nums}
+#display{margin-left:auto;color:var(--mute);font-size:14px}
+#display input{accent-color:var(--teal)}
+.data{padding:18px 0;border-top:1px solid var(--line)}
+.info{font-size:14px;color:var(--mute);justify-content:space-between;flex-wrap:wrap}
+#interval{color:var(--teal);font-weight:bold}
+#voice{font-size:clamp(18px,1.8vw,25px);font-family:'Noto Serif CJK SC',STSong,serif;font-weight:650;margin:12px 0 16px}
+.bar span{white-space:nowrap;color:#b5dbd5}
+#visual,#audionote{font-size:14px;color:var(--mute)}
+.actions{gap:12px 22px;flex-wrap:wrap}
+#source{color:var(--teal);font-size:13px}
+.sound{padding:16px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+label.file{display:inline-block;position:relative}
+label.file input{opacity:0;position:absolute;width:1px;height:1px}
+#detach[hidden]{display:none}
+aside{height:calc(100vh - 108px);min-height:510px;max-height:1135px;display:flex;flex-direction:column;background:#fffdfa;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+aside h2{font-size:19px}
+aside .row{display:flex;gap:10px;padding:17px 18px 14px;justify-content:space-between;align-items:center}
+.filter{display:flex;padding:0 18px 15px;gap:12px;border-bottom:1px solid var(--line)}
+.filter select{min-width:0;max-width:67%;width:auto;flex-grow:1}
+.filter input[type=search]{min-width:100px;width:37%;background:#fff;cursor:text}
+.num{font-size:13px;color:var(--mute)}
+#lines{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 0 9px}
+#lines h3{font-size:13px;font-weight:620;color:var(--teal);padding:10px 18px;background:#eaf0ea;margin:0}
+#lines button{width:100%;border-radius:0;display:block;text-align:left;padding:13px 18px 14px;border:0;border-bottom:1px solid #e2e8e5;line-height:1.6;font-size:15px}
+#lines button[aria-current=true]{background:#def5eb;box-shadow:inset 4px 0 0 var(--teal)}
+#lines button:hover{background:#f1f7f3}
+#lines button:focus-visible{outline-offset:-4px}
+.cuehead{font-size:12px;color:var(--mute);margin-bottom:3px}
+.cuehead b{color:var(--teal)}
+.cuehead em{font-style:normal;margin-left:auto}
+#empty{padding:15px 20px;color:var(--mute)}
+.footer{padding-top:15px;padding-bottom:36px;color:var(--mute);font-size:13px}
+@media (max-width:950px){.layout{grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr)}.links a:last-child{display:none}}
+@media (max-width:820px){.layout{grid-template-columns:100%;gap:8px}aside{height:min(560px,66vh);min-height:350px}header{height:auto;padding-top:14px;padding-bottom:15px;flex-wrap:wrap;gap:8px}.brand h1{font-size:16px}.brand b{font-size:22px}.links{font-size:13px;gap:14px}.links a:last-child{display:block}.sound{gap:8px}.transport{gap:6px;padding:9px 0 12px}.transport button{font-size:13px;padding:6px 9px}.info{font-size:13px;gap:5px}.data{padding:12px 0}.bar{padding:6px 10px}.actions{gap:8px}.brand{gap:8px}}
+@media(max-width:480px){.brand svg{width:18px}.brand h1{font-size:15px;padding-left:9px}.links{flex-wrap:wrap}.links a:last-child{display:none}#display{margin-left:0}.filter select{max-width:61%}.footer{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 30 26" fill="currentColor" aria-hidden="true"><rect y="11" width="5" height="15" rx="1"/><rect x="8" y="1" width="5" height="25" rx="1"/><rect x="16" y="7" width="5" height="19" rx="1"/><rect x="24" y="16" width="5" height="10" rx="1"/></svg><b>408</b><h1>预测研究 · 配音时间轴</h1></div>
+ <nav class="links"><a href="voice/408-zh.srt" download>下载字幕</a><a href="voice/408-cues.csv" download>逐句表格</a><a href="voice/408-timeline.json" download>JSON 时间轴</a><a href="voice/给配音AI的说明.txt" download>给配音 AI 的说明</a></nav>
+</header>
+<main class="layout">
+ <section>
+  <div class="monitor" id="monitor"><video id="movie" muted playsinline preload="metadata" poster="408-cover.png" src="408-proxy.mp4" aria-label="研究视频，无声小样"></video><div id="sub"></div><p id="message"></p></div>
+  <div class="bar"><output id="at">00:00.000</output><input type="range" min="0" max="16600" step="1" value="0" id="seek" aria-label="按帧定位"><span>11:04</span></div>
+  <div class="transport"><button id="play" class="main">播放</button><button id="prev">上一句</button><button id="one">只播本句</button><button id="next">下一句</button><label id="display"><input type="checkbox" checked id="withSub"> 显示字幕</label></div>
+  <div class="data"><div class="info"><strong id="interval"></strong><span id="duration"></span></div><p id="voice"></p>
+  <div class="actions"><button id="copy">复制本句朗读稿</button><span id="source"></span></div>
+  <p id="visual" style="margin-top:10px"></p></div>
+  <div class="sound">
+    <label class="file">载入整轨旁白<input id="upload" type="file" accept="audio/*,.wav,.mp3,.m4a"></label>
+    <button id="detach" hidden>移除音轨</button>
+    <p id="audionote" role="status">选用含停顿的 664 秒音频，仅在本地试听。</p>
+    <audio id="dub" preload="metadata"></audio>
+  </div>
+ </section>
+ <aside><div class="row"><h2>逐句定位</h2><span class="num" id="numbers">28 个镜头 · 127 句</span></div>
+   <div class="filter"><select aria-label="筛选章节" id="chapter"><option value="">全部章节</option></select><input type="search" placeholder="搜索台词" id="search" aria-label="搜索台词"></div>
+   <div id="lines"></div>
+ </aside>
+</main>
+<footer class="footer">预览使用 720p 对时小样，帧号与 1080p 母版一致。点击任一句可定位，空格键播放或暂停，左右方向键逐帧查看。时间标记以分、秒和毫秒显示。</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), cue=data.cues, shots=data.scenes;
+const v=$('movie'),a=$('dub'),list=$('lines'), q=$('search'), chapter=$('chapter');
+let current=-1, limit=null, sound=false, audioURL='', previous=-1, lastActive=-2, ends=false, lastText=0;
+const pad=(n,d=2)=>String(n).padStart(d,'0');
+const stamp=n=>pad(Math.floor(n/60000))+':'+pad(Math.floor(n/1000)%60)+'.'+pad(n%1000,3);
+const sec=n=>(n/1000).toFixed(2)+' 秒';
+const chapters=[...new Set(shots.map(s=>s.chapter))];
+for (const name of chapters)chapter.add(new Option(name,name));
+function build(){
+ list.replaceChildren();
+ let count=0, seen=new Set(),term=q.value.toLowerCase().trim();
+ cue.forEach((c,i)=>{
+  const s=shots[c.scene_id-1];
+  if(chapter.value&&s.chapter!==chapter.value)return;
+  if(term&&!(c.subtitle+c.voice_text+s.title+c.file).toLowerCase().includes(term))return;
+  if(!seen.has(s.scene_id)){
+   seen.add(s.scene_id);const h=document.createElement('h3');h.textContent=pad(s.scene_id)+'　'+s.title;list.append(h);
+  }
+  let b=document.createElement('button');b.id='c'+i;b.type='button';
+  b.innerHTML='<span class="cuehead"><b>'+pad(c.id,3)+'</b><span>'+stamp(c.start_ms)+'</span><em>'+sec(c.max_duration_ms)+'</em></span>';
+  b.append(document.createTextNode(c.subtitle));b.onclick=()=>select(i);b.setAttribute('aria-current',String(i===current));list.append(b);count++;
+ });
+ if(!count){let p=document.createElement('p');p.id='empty';p.textContent='没有匹配的台词，请调整章节或关键词。';list.append(p)}
+ $('numbers').textContent=seen.size+' 个镜头 · '+count+' 句';list.scrollTop=0;
+}
+function focusLine(i,follow=true){
+ if(current===i)return;
+ const prev=$('c'+current);if(prev)prev.setAttribute('aria-current','false');
+ const b=$('c'+i);current=i;
+ const c=cue[i],s=shots[c.scene_id-1];
+ if(b){b.setAttribute('aria-current','true');const r=b.getBoundingClientRect(),p=list.getBoundingClientRect();
+ if(follow&&(r.top<p.top||r.bottom>p.bottom))list.scrollTop+=r.top-p.top-list.clientHeight*.32;}
+ $('interval').textContent=pad(i+1,3)+'　'+stamp(c.start_ms)+' – '+stamp(c.end_ms);
+ $('duration').textContent='可用 '+sec(c.max_duration_ms)+'　留白 '+sec(c.gap_after_ms);
+ $('voice').textContent=c.voice_text;$('source').textContent=c.file+'　/　'+s.source;$('visual').textContent=s.visual;
+ $('prev').disabled=i===0;$('next').disabled=i===cue.length-1;
+}
+function update(ms=Math.round(v.currentTime*1000),force=false){
+ const frame=Math.min(data.frames,Math.floor(ms/40));if(frame===previous&&!force)return;previous=frame;
+ const t=frame*40;$('at').textContent=stamp(t);$('seek').value=frame;
+ const idx=cue.findIndex(c=>t>=c.start_ms&&t<c.end_ms);
+ if(idx!==lastActive||force){
+   lastActive=idx;$('sub').textContent=idx>=0&&$('withSub').checked?cue[idx].subtitle:'';
+   if(idx>=0)focusLine(idx);else {const j=cue.findIndex(c=>c.start_ms>=t);focusLine(j<0?cue.length-1:j)}
+ }
+}
+function seekFrame(f){
+ let t=Math.max(0,Math.min(data.frames,Math.round(f)))*.04;
+ v.currentTime=t;if(sound)a.currentTime=Math.min(t,a.duration);update(Math.round(t*1000),true);
+}
+function select(i){if(i<0||i>=cue.length)return;limit=null;seekFrame(cue[i].start_frame)}
+function stop(){v.pause();a.pause();$('play').textContent='播放';}
+async function start(){
+ if(v.ended||v.currentTime>=data.duration_ms/1000-.01)seekFrame(0);
+ try{await v.play(); if(sound){a.currentTime=Math.min(v.currentTime,a.duration);await a.play()}}catch(e){if(e.name!=='AbortError')$('audionote').textContent='播放失败。请检查本地小样和音轨格式。'}
+}
+function toggle(){limit=null;if(v.paused)start();else stop()}
+function loop(){
+ if(!v.paused){
+   if(limit!==null&&v.currentTime*1000>=limit){const out=limit;limit=null;stop();seekFrame(out/40-1)}
+   else if(sound&&!a.paused&&!v.seeking&&Math.abs(a.currentTime-v.currentTime)>.09){a.currentTime=Math.min(v.currentTime,a.duration)}
+ }
+ update();requestAnimationFrame(loop);
+}
+v.addEventListener('play',()=>{$('play').textContent='暂停'});
+v.addEventListener('ended',()=>{stop();limit=null;update(664000,true)});
+v.addEventListener('error',()=>{$('message').textContent='请完整解压文件，确认 408-proxy.mp4 与本页在同一目录。'});
+v.addEventListener('seeking',()=>{if(sound)a.pause()});
+v.addEventListener('seeked',()=>{if(sound&&!v.paused){a.currentTime=Math.min(a.duration,v.currentTime);a.play().catch(()=>{})}});
+$('play').onclick=toggle;$('monitor').onclick=toggle;$('prev').onclick=()=>select(current-1);$('next').onclick=()=>select(current+1);
+$('one').onclick=()=>{const c=cue[current];stop();limit=c.end_ms;seekFrame(c.start_frame);start()};
+$('seek').oninput=e=>{limit=null;seekFrame(+e.target.value)};
+$('withSub').onchange=()=>update(undefined,true);q.oninput=build;chapter.onchange=build;
+$('copy').onclick=async()=>{
+ const t=cue[current].voice_text;
+ try{await navigator.clipboard.writeText(t)}
+ catch{
+   const box=document.createElement('textarea');box.value=t;document.body.append(box);box.select();let ok=document.execCommand('copy');box.remove();
+   if(!ok){$('copy').textContent='请选中上方朗读稿复制';return}
+ }
+ $('copy').textContent='已复制';clearTimeout(lastText);lastText=setTimeout(()=>{$('copy').textContent='复制本句朗读稿'},1400);
+};
+function detach(){
+ stop();sound=false;a.removeAttribute('src');a.load();if(audioURL)URL.revokeObjectURL(audioURL);audioURL='';
+ $('detach').hidden=true;$('upload').value='';$('audionote').textContent='没有载入音轨。';
+}
+$('detach').onclick=detach;
+$('upload').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;detach();audioURL=URL.createObjectURL(file);
+ $('audionote').textContent='正在读取时长…';
+ a.onloadedmetadata=()=>{
+    if(!Number.isFinite(a.duration)||Math.abs(a.duration-664)>.25){const d=a.duration;detach();$('audionote').textContent='该音轨长 '+d.toFixed(3)+' 秒。请选用从 0 秒开始的 664 秒整轨。';return}
+    sound=true;$('detach').hidden=false;a.currentTime=v.currentTime;$('audionote').textContent='试听中　'+file.name+' · '+a.duration.toFixed(3)+' 秒';
+ };
+ a.onerror=()=>{if(audioURL){detach();$('audionote').textContent='无法读取此音频，请改用 WAV 或 MP3。'}};
+ a.src=audioURL;
+};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,select,a,textarea'))return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stop();limit=null;seekFrame(previous+(e.key==='ArrowRight'?1:-1))}
+});
+build();update(0,true);requestAnimationFrame(loop);
+</script>
+</body></html>

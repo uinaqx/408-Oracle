@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>2027 考研 408 · 答题纸</title><style>@page{size:A4;margin:0}
+:root{--ink:#152d43;--body:#151e28;--accent:#006b68;--line:#b7c6cd;--muted:#475e6d;--mist:#edf4f4;--gold:#974520;--sans:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;--serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;--mono:"Liberation Mono","DejaVu Sans Mono","Noto Sans CJK SC",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#dce3e6;color:var(--body);font-family:var(--serif);print-color-adjust:exact;-webkit-print-color-adjust:exact;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+.sheet{width:210mm;height:296.8mm;display:flex;position:relative;flex-direction:column;page-break-after:always;margin:7mm auto;background:white;padding:12mm 17.5mm 10mm;box-shadow:0 1mm 6mm #162a3b18}
+.sheet:last-child{page-break-after:auto}
+@media print{body{background:white}.sheet{margin:0;box-shadow:none}}
+.run,.foot{font-family:var(--sans);color:var(--muted);font-size:8.5pt;line-height:1.4;display:flex;align-items:center;gap:3mm;flex-shrink:0}
+.run{border-bottom:1.3pt solid var(--ink);padding-bottom:2.6mm;margin-bottom:5.5mm;}
+.run .mark{font-weight:700;font-size:11pt;color:var(--ink);line-height:1.1;letter-spacing:0.5pt}
+.run .mark b{color:var(--accent);font-size:12pt;margin-right:2mm;}
+.run .right,.foot .right{margin-left:auto}
+.foot{border-top:.7pt solid #8fa5b1;margin-top:4.2mm;padding-top:2.5mm;font-size:8.2pt}
+.foot .pg{color:var(--ink);font-size:9pt;font-weight:bold}
+.foot .total{color:#5d7580}
+.body{flex:1;min-height:0;position:relative;font-size:11pt;line-height:1.73;line-break:strict;overflow-wrap:break-word}
+p,h1,h2,h3,h4,ul,ol,figure,pre{margin:0}
+p+p{margin-top:2mm}
+b,strong{font-weight:700}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);font-weight:700;line-height:1.38}
+h1{font-size:22pt;letter-spacing:.2pt}
+h2{font-size:16pt;margin-bottom:3mm}
+h3{font-size:12pt;margin-bottom:2mm}
+h4{font-size:10.6pt}
+.eyebrow{font:700 9.5pt/1.55 var(--sans);color:var(--accent);letter-spacing:1.3pt;margin-bottom:2mm}
+.coverhead{margin-bottom:4.5mm}
+.coverhead h1{font-size:23pt;margin:1mm 0 2mm 0;font-family:var(--serif)}
+.coverhead .deck{font:700 13pt/1.5 var(--sans);color:var(--accent);letter-spacing:1pt}
+.info{font:10pt/1.65 var(--sans);border-top:.8pt solid var(--line);border-bottom:.8pt solid var(--line);padding:2.3mm 0;margin:4mm 0;display:flex;align-items:baseline;justify-content:space-between;color:var(--ink)}
+.inst{font:9.8pt/1.68 var(--sans);color:var(--muted);margin:0 0 4mm}
+.part{font:700 13.3pt/1.4 var(--sans);color:var(--ink);margin:0 0 2mm;display:flex;align-items:baseline;gap:4mm}
+.part span{font:9.7pt/1.5 var(--sans);color:var(--accent)}
+.q{position:relative;margin:0 0 4.6mm 0;padding-left:8.1mm}
+.q .no{position:absolute;left:0;top:0;font:700 11.5pt/1.64 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.q:last-child{margin-bottom:0}
+.q .val{font:700 10pt/1.6 var(--sans);color:var(--ink);margin-right:2mm}
+.options{display:grid;column-gap:3.5mm;row-gap:.7mm;font-size:.98em;line-height:1.52;margin-top:1.4mm}
+.opt{display:flex;align-items:baseline}
+.opt b{font:500 .94em/1.52 var(--sans);min-width:5.7mm;color:var(--ink)}
+.roman{margin:1mm 0 0 1.3mm}
+.roman>div{line-height:1.57;display:flex;gap:1.5mm}
+.roman b{font:500 .94em/1.55 var(--sans);min-width:6.7mm;text-align:right;color:var(--ink)}
+pre{font:10.1pt/1.44 var(--mono);margin:2.4mm 0;padding:2.6mm 3.4mm;white-space:pre-wrap;border-left:1.7pt solid var(--accent);background:#f1f5f7;color:#122e43;tab-size:4;word-break:normal;overflow-wrap:anywhere}
+pre:last-child{margin-bottom:.7mm}
+.equation{margin:2.5mm 0;font:500 10.3pt/1.6 var(--sans);text-align:center;color:var(--ink)}
+svg.figure{display:block;width:75%;height:auto;margin:2mm auto 2mm;font-family:var(--sans)}
+svg.network{width:90%;margin:3mm auto}
+svg.circuit{width:100%;margin:2.5mm auto}
+.q42 svg{width:72%;margin:1.4mm auto}
+.tbl{width:100%;font:9.6pt/1.5 var(--sans);border-collapse:collapse;margin:2.5mm auto 3mm;color:var(--body);font-variant-numeric:tabular-nums}
+.tbl td,.tbl th{padding:1.45mm 1.5mm;text-align:center;border-bottom:.5pt solid #c1cdd2}
+.tbl th{font-weight:700;background:#e8f0f2;border-top:.95pt solid var(--ink);color:var(--ink)}
+.tbl tr:last-child td{border-bottom:.75pt solid #67808c}
+.tbl.blank td{padding:1mm 2mm;border:.55pt solid #9aabb3}
+.tbl.blank th{border:.55pt solid #9aabb3}
+.tbl .em,.tbl .em td{background:#e2f1eb;color:var(--accent);font-weight:700}
+.longq{padding-left:0;margin-bottom:5.5mm}
+.longq .qtitle{display:flex;align-items:baseline;gap:3mm;font:700 11.4pt/1.55 var(--sans);margin-bottom:1.7mm;color:var(--ink)}
+.qtitle .value{font:500 9.8pt/1.5 var(--sans);color:var(--accent)}
+.longq .sub{display:flex;margin-top:2.1mm;align-items:flex-start;gap:1.7mm}
+.sub .idx{font:500 .96em/1.8 var(--sans);color:var(--ink);min-width:7.4mm}
+.sub .sp{flex:1;min-width:0}
+.sub .pt{white-space:nowrap;font:.9em/1.65 var(--sans);color:#364f5b}
+.hint{font:9.6pt/1.68 var(--sans);background:#eff5f3;border-left:2.2pt solid var(--accent);color:#234443;padding:2.8mm 3.7mm;margin:3.8mm 0}
+.hint b{font-weight:bold;color:#005b57}
+.sectionHead{border-left:2.4pt solid var(--accent);padding-left:3mm;margin-bottom:4.7mm}
+.sectionHead h2{margin:0;font-size:15pt}
+.sectionHead .subdeck{font:9.4pt/1.6 var(--sans);color:var(--muted);margin-top:.7mm}
+.coach{font:9pt/1.55 var(--sans);color:var(--muted)}
+.spread{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.spread>*{flex-shrink:0}
+.spread .q{margin:0;padding-bottom:1.8mm}
+.work{width:100%;margin:3.6mm 0 0;font:9pt/1.45 var(--sans);color:var(--muted)}
+.lines{background-image:linear-gradient(to bottom, transparent calc(100% - .45pt),#b3c1c8 .45pt);background-size:100% 8mm;border-top:0}
+.answer .body,.train .body{font-size:10.7pt;line-height:1.68}
+.answer .short{margin-bottom:4.3mm}
+.answer .short h3{font:700 11pt/1.54 var(--sans);margin-bottom:1.3mm;display:flex;align-items:baseline;gap:2.7mm}
+.answer .short h3 .pick{color:var(--accent);font-size:12pt}
+.anchor{font:8.3pt/1.5 var(--sans);color:var(--muted);margin-left:auto}
+.why{font-size:.99em}
+.mininote{margin-top:1mm;font:9.3pt/1.58 var(--sans);color:#6f3919}
+.answer .answerPart{margin-bottom:4.6mm}
+.answerPart h3{font-size:11.3pt;color:var(--accent);margin:0 0 1.4mm}
+.rubric{font:9.1pt/1.58 var(--sans);color:#3b5565;margin-top:1.9mm;border-top:.6pt dashed #b9c6cc;padding-top:1.3mm}
+.rubric b{color:#1e4559;margin-right:1.5mm}
+.keytbl td,.keytbl th{width:9%;padding:2mm 1mm}
+.keytbl td{font-size:11.4pt;color:var(--accent);font-weight:bold}
+.keytbl td:first-child,.keytbl th:first-child{color:#3f596b;font-weight:500;width:12%;font-size:9pt}
+.keytbl th{font-weight:500}
+.keytbl{margin:4mm auto 6mm}
+.prefix{font:500 10pt/1.45 var(--sans);color:var(--accent)}
+.boxref{display:flex;gap:4mm;align-items:baseline;font:9.2pt/1.55 var(--sans);margin-top:4mm;padding-top:2.2mm;border-top:.6pt solid #a5bac0;color:#344c60}
+.boxref b{color:var(--accent)}
+.breakdown{margin:4mm auto}
+.breakdown td,.breakdown th{padding:2mm}
+.sheet .body.compact{font-size:10.5pt;line-height:1.62}
+.compact .q{margin-bottom:3.3mm}
+.compact .spread .q{margin:0}
+.compact pre{font-size:9.45pt;line-height:1.35}
+.sheet .body.roomy{font-size:11.35pt;line-height:1.81}
+.roomy .sub{margin-top:3mm}
+.sheet .body.micro{font-size:10.1pt;line-height:1.55}
+.micro .sub{margin-top:1.8mm}
+.micro pre{font-size:9.15pt;line-height:1.28;margin:1.9mm 0;padding:2mm 2.8mm}
+.micro .tbl td,.micro .tbl th{padding:1mm}
+.micro .q{margin-bottom:3.2mm}
+.micro .q42 svg{width:61%}
+.micro .answerPart{margin-bottom:3.1mm}
+.small{font:9.1pt/1.62 var(--sans);color:#425b6e}
+strong.green,.green{color:var(--accent)}
+.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm 4mm;margin:4mm 0}
+.form5{font:10pt/1.9 var(--sans);border-top:.6pt solid #bccbd0;padding-top:1.2mm}
+.form5 div{display:flex;align-items:center;justify-content:space-between}
+.form5 span{font-size:8.4pt;border:.5pt solid #617587;padding:0 1.25mm;line-height:1.45;color:#405366}
+.form5 b{width:5mm;font-size:9.8pt;color:var(--ink)}
+.wtitle{display:flex;align-items:baseline;gap:4mm;margin:2mm 0;border-bottom:1pt solid var(--ink);padding-bottom:1.3mm}
+.wtitle h3{margin:0}
+.wtitle span{font:9pt/1.55 var(--sans);color:var(--muted)}
+.wtitle span:last-child{margin-left:auto}
+.sbox{border:.6pt solid #8ca1af;height:6mm;display:inline-block;width:15mm;vertical-align:middle}
+.writing{margin-top:2.5mm}
+.writing .pentry{display:flex;align-items:baseline;justify-content:space-between;font:9.4pt/1.5 var(--sans);color:var(--muted)}
+.writing+.writing{margin-top:2.5mm}
+.blankzone{border:.65pt solid #a8bac3}
+.lines{background:none}
+.lines>i{display:block;height:8mm;border-bottom:.55pt solid #b7c7cf}
+.controls .q43 .tbl td,.controls .q43 .tbl th{padding:.7mm 1.4mm}
+.controls svg.circuit{width:95%}
+.micro .answerPart h3{margin-bottom:1mm}
+.answer .micro .tbl{font-size:9.4pt;line-height:1.42;margin:1.6mm auto 2mm}
+.answer .micro .rubric{margin-top:1.4mm;padding-top:1mm}
+.answer .micro .boxref,.answer .micro .hint{margin-top:2.5mm}
+.answer .micro .answerPart{margin-bottom:2.6mm}
+
+.body>.contents{display:flow-root}.body.distribute>.contents{height:100%}
+</style></head><body><section class="sheet write" data-page="1" data-tag="单选填涂与总分">
+<div class="run"><div class="mark"><b>408</b> 2027</div><span>／</span><span>答题纸</span><span class="right">单选填涂与总分</span></div>
+<main class="body "><div class="contents"><div class="coverhead"><div class="eyebrow">2027 考研 408　／　原创预测卷</div><h1>答题纸</h1><div class="deck">一、单项选择题　·　80 分</div></div><div class="info"><span>姓名　　　　　　　　　</span><span>日期　　　　　　　　</span><span>开始　　　　结束　　　　</span></div><div class="formgrid"><div class="form5"><div><b>01</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>02</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>03</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>04</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>05</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>06</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>07</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>08</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>09</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>10</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>11</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>12</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>13</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>14</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>15</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>16</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>17</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>18</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>19</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>20</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>21</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>22</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>23</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>24</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>25</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>26</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>27</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>28</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>29</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>30</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>31</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>32</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>33</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>34</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>35</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div><div class="form5"><div><b>36</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>37</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>38</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>39</b><span>A</span><span>B</span><span>C</span><span>D</span></div><div><b>40</b><span>A</span><span>B</span><span>C</span><span>D</span></div></div></div><h3 style="margin-top:7mm">交卷后填写</h3><table class="tbl blank breakdown"><thead><tr><th>科目</th><th>选择题得分</th><th>综合题得分</th><th>合计</th><th>错题号 / 复习方向</th></tr></thead><tbody><tr><td>数据结构</td><td>　　/ 22</td><td>　　/ 23</td><td>　　/ 45</td><td></td></tr><tr><td>计算机组成原理</td><td>　　/ 22</td><td>　　/ 23</td><td>　　/ 45</td><td></td></tr><tr><td>操作系统</td><td>　　/ 20</td><td>　　/ 15</td><td>　　/ 35</td><td></td></tr><tr><td>计算机网络</td><td>　　/ 16</td><td>　　/ 9</td><td>　　/ 25</td><td></td></tr><tr><td>总分</td><td>　　/ 80</td><td>　　/ 70</td><td>　　/ 150</td><td></td></tr></tbody></table><div class="work">下次需要避免的错误<div class="lines"><i></i><i></i><i></i></div></div></div></main>
+<div class="foot"><span>2027 考研 408　／　仅供模拟训练</span><span class="right pg">01 <span class="total">/ 06</span></span></div></section><section class="sheet write" data-page="2" data-tag="综合应用题　41">
+<div class="run"><div class="mark"><b>408</b> 2027</div><span>／</span><span>答题纸</span><span class="right">综合应用题　41</span></div>
+<main class="body "><div class="contents"><div class="wtitle"><h3>第 41 题</h3><span>满分 13 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>4 分</span></div><div class="lines" style="height:40mm"><i></i><i></i><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>7 分</span></div><div class="blankzone" style="height:136mm"></div></div><div class="writing"><div class="pentry"><b>（3）</b><span>2 分</span></div><div class="lines" style="height:24mm"><i></i><i></i><i></i></div></div></div></main>
+<div class="foot"><span>2027 考研 408　／　仅供模拟训练</span><span class="right pg">02 <span class="total">/ 06</span></span></div></section><section class="sheet write" data-page="3" data-tag="综合应用题　42—43">
+<div class="run"><div class="mark"><b>408</b> 2027</div><span>／</span><span>答题纸</span><span class="right">综合应用题　42—43</span></div>
+<main class="body "><div class="contents"><div class="wtitle"><h3>第 42 题</h3><span>满分 10 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>3 分</span></div><div class="lines" style="height:16mm"><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>3 分</span></div><div class="lines" style="height:16mm"><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（3）</b><span>4 分</span></div><div class="lines" style="height:40mm"><i></i><i></i><i></i><i></i><i></i></div></div><div class="wtitle"><h3>第 43 题</h3><span>满分 12 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>3 分</span></div><div class="lines" style="height:16mm"><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>5 分</span></div><table class="tbl blank breakdown"><thead><tr><th>指令</th><th>ImmB</th><th>Sub</th><th>MemW</th><th>RegW</th><th>ToReg</th></tr></thead><tbody><tr><td>lw</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr><tr><td>add</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr><tr><td>sw</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr><tr><td>bne</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><div class="writing"><div class="pentry"><b>（3）</b><span>4 分</span></div><div class="lines" style="height:32mm"><i></i><i></i><i></i><i></i></div></div></div></main>
+<div class="foot"><span>2027 考研 408　／　仅供模拟训练</span><span class="right pg">03 <span class="total">/ 06</span></span></div></section><section class="sheet write" data-page="4" data-tag="综合应用题　44">
+<div class="run"><div class="mark"><b>408</b> 2027</div><span>／</span><span>答题纸</span><span class="right">综合应用题　44</span></div>
+<main class="body "><div class="contents"><div class="wtitle"><h3>第 44 题</h3><span>满分 11 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>3 分</span></div><div class="lines" style="height:32mm"><i></i><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>2 分</span></div><div class="lines" style="height:32mm"><i></i><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（3）</b><span>3 分</span></div><div class="lines" style="height:64mm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（4）</b><span>3 分</span></div><div class="lines" style="height:56mm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></main>
+<div class="foot"><span>2027 考研 408　／　仅供模拟训练</span><span class="right pg">04 <span class="total">/ 06</span></span></div></section><section class="sheet write" data-page="5" data-tag="综合应用题　45—46">
+<div class="run"><div class="mark"><b>408</b> 2027</div><span>／</span><span>答题纸</span><span class="right">综合应用题　45—46</span></div>
+<main class="body "><div class="contents"><div class="wtitle"><h3>第 45 题</h3><span>满分 7 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>2 分</span></div><div class="lines" style="height:16mm"><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>3 分</span></div><div class="blankzone" style="height:64mm"></div></div><div class="writing"><div class="pentry"><b>（3）</b><span>2 分</span></div><div class="lines" style="height:24mm"><i></i><i></i><i></i></div></div><div class="wtitle"><h3>第 46 题</h3><span>满分 8 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>4 分</span></div><div class="lines" style="height:24mm"><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>2 分</span></div><div class="lines" style="height:16mm"><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（3）</b><span>2 分</span></div><div class="lines" style="height:16mm"><i></i><i></i></div></div></div></main>
+<div class="foot"><span>2027 考研 408　／　仅供模拟训练</span><span class="right pg">05 <span class="total">/ 06</span></span></div></section><section class="sheet write" data-page="6" data-tag="综合应用题　47">
+<div class="run"><div class="mark"><b>408</b> 2027</div><span>／</span><span>答题纸</span><span class="right">综合应用题　47</span></div>
+<main class="body "><div class="contents"><div class="wtitle"><h3>第 47 题</h3><span>满分 9 分</span><span>得分　<i class="sbox"></i></span></div><div class="writing"><div class="pentry"><b>（1）</b><span>2 分</span></div><div class="lines" style="height:32mm"><i></i><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（2）</b><span>2 分</span></div><div class="lines" style="height:24mm"><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（3）</b><span>2 分</span></div><div class="lines" style="height:24mm"><i></i><i></i><i></i></div></div><div class="writing"><div class="pentry"><b>（4）</b><span>3 分</span></div><div class="lines" style="height:48mm"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="work">补充作答区　请先标明对应题号和小问号<div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></main>
+<div class="foot"><span>2027 考研 408　／　仅供模拟训练</span><span class="right pg">06 <span class="total">/ 06</span></span></div></section></body></html>

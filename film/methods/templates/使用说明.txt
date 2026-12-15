@@ -1,0 +1,43 @@
+408 预测研究·方法与回测　｜　配音交接
+
+先把压缩包解压。把“给配音AI的说明.txt”和 408-timeline.json 一起交给下一位 AI。需要参考画面时，附上 408-proxy.mp4。对方不读 JSON 时，改用 408-cues.csv 中的“AI朗读文本”、入点和可用秒数。对方只能接收文字时，直接粘贴 408-voice-job.txt。只接收字幕的配音工具可使用 408-tts.srt。
+
+打开顶层的 index.html 即可按台词定位、试播单句或载入一条完整旁白做本地对时。请将 408-proxy.mp4、408-cover.png 和 voice 文件夹保留在网页旁。时间位置以交付表格和视频帧为准。
+
+选用哪份视频
+408-master.mp4 是 1080p 无旁白字幕母版。它保留了标题、图解、公式和标注。下方约五分之一预留给字幕。
+408-captioned.mp4 是 1080p 中文字幕版，字幕已经写入画面，直接添加旁白即可。避免再导入一份字幕。
+408-proxy.mp4 是 720p 无旁白字幕小样，便于上传和对时。母版与小样帧号完全一致。配音包只附小样，最终导出请使用所需的高清版本。
+三个视频均为 16∶9、H.264、恒定 25 帧每秒，共 16 600 帧，无任何音轨。时间码从 00:00:00:00 开始。所有出点均为区间结束后的第一帧。首句为 00:00:00.760，最后一句的出点为 00:11:01.720，片尾为 00:11:04.000。
+
+配音与字幕文件
+408-cues.csv　　　　　 逐句时间、留白、帧号、屏幕字幕和朗读稿，UTF-8 编码。
+408-scenes.csv　　　　 28 个镜头的起止、画面动作、对应来源、可用配音时间和整段台词。
+408-timeline.json　　　 机器可读的镜头与逐句时间轴，毫秒为单位。音频位置取配音入点，不能直接用镜头入点。
+408-voice-job.txt　　　 给文字对话式配音 AI 的完整说明和逐句时间表，可整份粘贴。
+408-tts.srt　　　　　　只供自动朗读的字幕输入，保留准确时间和数字读法。成片显示请用 408-zh.srt。
+408-voice-lines.txt　　 127 行纯朗读稿，每行对应一条字幕。
+408-voice-paragraphs.txt　28 段纯朗读稿，每段对应一个镜头。两份朗读稿的正文相同。
+408-zh.srt / .vtt　　　  可编辑简体中文字幕。SRT 使用逗号分隔毫秒，VTT 使用小数点。
+408-styled.ass　　　　 复现预览版的字幕样式，使用 Noto Sans CJK SC 粗体。建议通过 libass 渲染。样式含深色底和左侧细线。
+408-cuts.edl　　　　　 25 fps 非丢帧的 CMX 剪辑点，重连素材时选母版。转场已包含在原片。
+408-audacity-labels.txt　可导入 Audacity 的 127 个标签区间。
+408-chapters.vtt / .txt　8 段章节。VTT 保留精确时间，文本版按整秒向下取整，适合视频简介。
+
+可选的本地合成
+常用剪辑软件中直接把整轨干声放到视频时间 0 即可。想在命令行合成时，安装 Python 3 和含 ffprobe 的 FFmpeg，在解压后的顶层目录运行以下命令。Windows 上可将 python3 换成 py。程序不会调用配音服务，也不会产生人声。
+
+1. 若收到 127 个音频，把 001.wav 至 127.wav 放进新建的 clips 文件夹，执行
+python3 voice/attach_voice.py clips --check
+python3 voice/attach_voice.py clips --out 408-narration.wav
+
+2. 若收到 28 段，把 S01.wav 至 S28.wav 放进 clips 文件夹，执行
+python3 voice/attach_voice.py clips --mode scenes --out 408-narration.wav
+
+3. 若已有从零秒开始且包含停顿的 408-narration.wav，选择一种输出
+python3 voice/attach_voice.py 408-narration.wav --mode track --video 408-captioned.mp4 --out 408-final.mp4
+python3 voice/attach_voice.py 408-narration.wav --mode track --video 408-master.mp4 --out 408-custom.mp4
+
+输出 WAV 统一为 48 kHz 单声道 16 位。输出 MP4 时直接复制画面，旁白编码为 AAC。程序拒绝覆盖已有输出。少量句子偏长时，优先重录。逐句或分镜模式可自行追加 --fit 1.08，允许仅对超时片段最多加速 8%，仍超时则报告文件名。默认不调速，也不裁掉句尾。整轨模式要求音频已自行对准时间点，程序只检查总时长，较短时仅在片尾补静音。
+
+如果自行排字幕，在 1920×1080 的母版上可把单行字幕中心设在横坐标 960、纵坐标 947，左右各保留至少 150 像素。字幕最上缘建议在纵坐标 890 以下，以免与进度线相碰。需要在平台添加可关闭的字幕时，给无旁白字幕母版单独挂载 SRT 或 VTT。
