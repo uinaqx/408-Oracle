@@ -4,7 +4,7 @@
 
 ## 下载打印版
 
-[试卷（12 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/01-paper.pdf)　·　[答题纸（6 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/02-response.pdf)　·　[七道变式训练（14 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/05-practice.pdf)
+[试卷（12 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/01-paper.pdf)　·　[答题纸（6 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/02-response.pdf)　·　[参考答案与评分指南（13 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/03-solutions.pdf)　·　[七道变式训练（14 页）](https://github.com/uinaqx/408-Oracle/releases/download/research-v1.0/05-practice.pdf)
 
 ## 先做题，再看研究
 
